@@ -1,0 +1,10 @@
+model,quantization,case,rep,prompt_tokens,max_output_tokens,output_tokens,ttft_seconds,e2e_seconds,decode_tokens_per_second,error
+qwen3:1.7b,Q4_K_M,case1_short_prompt_long_output,1,38,200,198,0.3008,1.8821,125.21,
+qwen3:1.7b,Q4_K_M,case1_short_prompt_long_output,2,38,200,198,0.0296,1.5389,131.18,
+qwen3:1.7b,Q4_K_M,case1_short_prompt_long_output,3,38,200,198,0.0326,1.555,130.06,
+qwen3:1.7b,Q4_K_M,case2_long_prompt_short_output,1,594,50,48,0.4012,0.758,134.54,
+qwen3:1.7b,Q4_K_M,case2_long_prompt_short_output,2,594,50,48,0.0392,0.3686,145.72,
+qwen3:1.7b,Q4_K_M,case2_long_prompt_short_output,3,594,50,48,0.0309,0.3837,136.05,
+qwen3:1.7b,Q4_K_M,case3_long_prompt_long_output,1,594,200,198,0.7051,2.2066,131.87,
+qwen3:1.7b,Q4_K_M,case3_long_prompt_long_output,2,594,200,198,0.0432,1.488,137.04,
+qwen3:1.7b,Q4_K_M,case3_long_prompt_long_output,3,594,200,198,0.0415,1.4815,137.5,

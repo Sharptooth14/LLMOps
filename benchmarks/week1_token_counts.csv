@@ -1,0 +1,6 @@
+prompt_type,char_count,word_count,token_count,tokens_per_word,tokens_per_char,first_10_token_ids,model
+50_word_plain,271,46,64,1.3913,0.236162,[],qwen3:1.7b
+200_word_plain,1184,160,216,1.35,0.182432,[],qwen3:1.7b
+1000_word_plain,3590,513,649,1.2651,0.18078,[],qwen3:1.7b
+json_payload,1070,130,332,2.5538,0.31028,[],qwen3:1.7b
+code_heavy,2928,272,737,2.7096,0.251708,[],qwen3:1.7b
