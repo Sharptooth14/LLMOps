@@ -306,11 +306,11 @@ Save in `notes/week3_predictions.md`.
 | `benchmarks/week1_token_counts.csv` | 1 | ✅ Complete |
 | `benchmarks/week1_prefill_decode.csv` | 1 | ✅ Complete |
 | `notes/week1_predictions.md` | 1 | ✅ Complete |
-| `notes/KV_CACHE_MODEL.md` | 2 | ⬜ Not started |
-| `scripts/benchmark_streaming.py` | 3 | ⬜ Not started |
-| `benchmarks/roofline.csv` | 3 | ⬜ Not started |
-| `notes/PERFORMANCE_MODEL.md` | 3 | ⬜ Not started |
-| `notes/week3_predictions.md` | 3 | ⬜ Not started |
+| `notes/KV_CACHE_MODEL.md` | 2 | ✅ Complete |
+| `scripts/benchmark_streaming.py` | 3 | ✅ Complete |
+| `benchmarks/roofline.csv` | 3 | ✅ Complete |
+| `notes/PERFORMANCE_MODEL.md` | 3 | ✅ Complete |
+| `notes/week3_predictions.md` | 3 | ✅ Complete |
 
 ---
 

@@ -1,0 +1,4 @@
+model,weight_bytes,ceiling_tps,measured_tps,fraction_of_ceiling,config_hash,notes
+qwen3:1.7b,1825361100.8,176.5,133.6,0.757,baseline_ctx2048,
+qwen3:1.7b,1825361100.8,176.5,54.7,0.31,partial_offload_25pct_cpu,
+qwen3:1.7b,1825361100.8,176.5,148.9,0.844,double_context,

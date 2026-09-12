@@ -7,7 +7,7 @@
 | Phase | Weeks | Title | Status |
 |-------|-------|-------|--------|
 | [0](phase_0_plan.md) | Week 0 | Environment & Systems Foundations | ✅ Complete |
-| [1](phase_1_plan.md) | Weeks 1–3 | Core Inference Mechanics | 🔄 In Progress |
+| [1](phase_1_plan.md) | Weeks 1–3 | Core Inference Mechanics | ✅ Complete |
 | [2](phase_2_plan.md) | Weeks 4–5 | Quantization & Local Deployment | ⬜ Not Started |
 | [3](phase_3_plan.md) | Weeks 6–8 | Multi-User Serving & Production Engines | ⬜ Not Started |
 | [4](phase_4_plan.md) | Weeks 9–11 | Core LLMOps Engineering | ⬜ Not Started |
@@ -17,15 +17,14 @@
 
 ---
 
-## Current Focus: Phase 1 — Core Inference Mechanics
+## Current Focus: Phase 2 — Quantization and Local Deployment
 
 ### Active Work
-- Week 2: KV Cache, Attention Variants and Memory Modeling
+- Week 4: Quantization Deep Dive
 
 ### Immediate Next Steps
-1. Answer the Checkpoint Questions for Week 1.
-2. Proceed to Lab 2A (Estimate KV Memory) and record in `notes/KV_CACHE_MODEL.md`.
-3. Complete Lab 2B (Context Pressure Test).
+1. Answer the Checkpoint Questions for Week 3.
+2. Read the Week 4 theory on quantization types (GGUF, AWQ, GPTQ).
 
 ---
 
