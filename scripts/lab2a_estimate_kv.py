@@ -64,8 +64,8 @@ for m in models:
         md += f"| {ctx} | {fp16_mb:.2f} | {q8_mb:.2f} |\n"
     md += "\n"
 
-os.makedirs("notes", exist_ok=True)
-with open("notes/KV_CACHE_MODEL.md", "w") as f:
+os.makedirs("notes/phase_1", exist_ok=True)
+with open("notes/phase_1/KV_CACHE_MODEL.md", "w") as f:
     f.write(md)
 
-print("Generated notes/KV_CACHE_MODEL.md with Lab 2A estimates.")
+print("Generated notes/phase_1/KV_CACHE_MODEL.md with Lab 2A estimates.")

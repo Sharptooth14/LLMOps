@@ -1,0 +1,21 @@
+# Large model weights and blobs
+*.gguf
+*.bin
+*.pt
+*.safetensors
+*.tar.gz
+
+# Cache directories
+.cache/
+models/.cache/
+__pycache__/
+*.pyc
+
+# Logs and temporary files
+*.log
+/tmp/
+
+# Virtual environments
+.venv/
+venv/
+env/

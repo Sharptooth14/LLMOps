@@ -73,6 +73,7 @@ md += "### 2. Double Context Length (4096 vs 2048)\n"
 md += "- **Prediction:** TPS will drop slightly. The KV cache size doubles, so there are more KV cache bytes to read during the attention step, slightly increasing the memory bandwidth per token.\n"
 md += "- **Result:** See `benchmarks/roofline.csv`.\n"
 
-with open("notes/PERFORMANCE_MODEL.md", "w") as f:
+os.makedirs("notes/phase_1", exist_ok=True)
+with open("notes/phase_1/PERFORMANCE_MODEL.md", "w") as f:
     f.write(md)
 

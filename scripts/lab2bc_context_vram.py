@@ -110,7 +110,8 @@ md += "Concurrency multiplies KV pressure because each active sequence requires 
 md += "**GQA Economics:**\n"
 md += "Grouped Query Attention (GQA) dramatically reduces the number of KV heads (e.g., from 16 to 8). This halves the KV cache size, allowing double the context length or concurrency for the same memory footprint.\n"
 
-with open("notes/KV_CACHE_MODEL.md", "a") as f:
+os.makedirs("notes/phase_1", exist_ok=True)
+with open("notes/phase_1/KV_CACHE_MODEL.md", "a") as f:
     f.write(md)
 
-print("\nResults appended to notes/KV_CACHE_MODEL.md")
+print("\nResults appended to notes/phase_1/KV_CACHE_MODEL.md")

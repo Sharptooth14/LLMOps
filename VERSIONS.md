@@ -44,6 +44,12 @@
 ### Model C — Stress Model
 | Field | Value |
 |-------|-------|
-| Name | TBD (Week 5+) |
-| Requirement | 7–9B GGUF Q4, partial CPU offload |
+| Name | gemma2:9b |
+| Family | Gemma 2 |
+| Parameters | 9.2B |
+| Format | GGUF |
+| Quantization | Q4_0 |
+| Context Length | 8192 |
+| Digest | ff1d1fc78170d787ee1201778e2dd65ea211654ca5fb7d69b5a2e7b123a50373 |
+| Pulled | 2026-09-21 |
 | Used for | Memory-stress and partial offload labs |

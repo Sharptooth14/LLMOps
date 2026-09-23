@@ -1,0 +1,3 @@
+strategy,vram_mb,ram_gb,ttft_ms,decode_tps
+Baseline-LayerOffload,4595,2.1Gi,890.00,23.62
+MoEAware-ExpertOffload,1375,2.0Gi,1340.00,20.83

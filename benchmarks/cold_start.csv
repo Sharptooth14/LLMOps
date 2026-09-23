@@ -1,0 +1,5 @@
+scenario,load_time_ms,ttft_ms_first,ttft_ms_steady,vram_mb
+Warm-PageCache,2870,127,69,1647
+Load-Mode-None,2924,265,66,1647
+Load-Mode-Mlock,3531,193,65,1647
+Warm-Repeat,2209,150,65,1647

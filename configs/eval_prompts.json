@@ -1,0 +1,312 @@
+{
+  "chat_conversation": [
+    {
+      "id": "chat_1",
+      "prompt": "What is the capital of France?",
+      "category": "chat",
+      "expected_type": "simple_factual"
+    },
+    {
+      "id": "chat_2",
+      "prompt": "Explain the difference between machine learning and deep learning in simple terms.",
+      "category": "chat",
+      "expected_type": "explanation"
+    },
+    {
+      "id": "chat_3",
+      "prompt": "Write a friendly email declining a job offer.",
+      "category": "chat",
+      "expected_type": "creative_writing"
+    },
+    {
+      "id": "chat_4",
+      "prompt": "What are three benefits of regular exercise?",
+      "category": "chat",
+      "expected_type": "list"
+    },
+    {
+      "id": "chat_5",
+      "prompt": "How do I make a cup of tea?",
+      "category": "chat",
+      "expected_type": "instructions"
+    },
+    {
+      "id": "chat_6",
+      "prompt": "Why is the sky blue?",
+      "category": "chat",
+      "expected_type": "scientific_explanation"
+    },
+    {
+      "id": "chat_7",
+      "prompt": "What's a good book recommendation for someone who likes mystery novels?",
+      "category": "chat",
+      "expected_type": "recommendation"
+    },
+    {
+      "id": "chat_8",
+      "prompt": "Translate 'Hello, how are you?' to Spanish.",
+      "category": "chat",
+      "expected_type": "translation"
+    },
+    {
+      "id": "chat_9",
+      "prompt": "What does the idiom 'break the ice' mean?",
+      "category": "chat",
+      "expected_type": "idiom_explanation"
+    },
+    {
+      "id": "chat_10",
+      "prompt": "Tell me a short joke about programming.",
+      "category": "chat",
+      "expected_type": "humor"
+    }
+  ],
+  "json_extraction": [
+    {
+      "id": "json_1",
+      "prompt": "Extract the following information as JSON: Name is John Smith, age 30, city is New York. Format: {\"name\": \"\", \"age\": 0, \"city\": \"\"}",
+      "category": "json",
+      "expected_format": {"name": "string", "age": "number", "city": "string"}
+    },
+    {
+      "id": "json_2",
+      "prompt": "Convert this to JSON: Product: Laptop, Price: $999, In Stock: Yes. Use keys: product, price, in_stock",
+      "category": "json",
+      "expected_format": {"product": "string", "price": "string", "in_stock": "boolean"}
+    },
+    {
+      "id": "json_3",
+      "prompt": "Return a JSON array of three fruits with their colors: [{\"fruit\": \"\", \"color\": \"\"}]",
+      "category": "json",
+      "expected_format": {"type": "array", "items": {"fruit": "string", "color": "string"}}
+    },
+    {
+      "id": "json_4",
+      "prompt": "Create a JSON object for a book: title is '1984', author is 'George Orwell', year is 1949, genre is 'dystopian'",
+      "category": "json",
+      "expected_format": {"title": "string", "author": "string", "year": "number", "genre": "string"}
+    },
+    {
+      "id": "json_5",
+      "prompt": "Extract to JSON: Email: john@example.com, Phone: 555-1234, Country: USA",
+      "category": "json",
+      "expected_format": {"email": "string", "phone": "string", "country": "string"}
+    },
+    {
+      "id": "json_6",
+      "prompt": "Return JSON for a weather report: temperature 72F, condition sunny, humidity 45%",
+      "category": "json",
+      "expected_format": {"temperature": "string", "condition": "string", "humidity": "string"}
+    },
+    {
+      "id": "json_7",
+      "prompt": "Convert to JSON: Task: Buy groceries, Priority: High, Due: Tomorrow, Status: Pending",
+      "category": "json",
+      "expected_format": {"task": "string", "priority": "string", "due": "string", "status": "string"}
+    },
+    {
+      "id": "json_8",
+      "prompt": "Create JSON for a user profile: username 'alice123', email 'alice@test.com', verified true, posts 42",
+      "category": "json",
+      "expected_format": {"username": "string", "email": "string", "verified": "boolean", "posts": "number"}
+    },
+    {
+      "id": "json_9",
+      "prompt": "Extract as JSON: Company: TechCorp, Founded: 2010, Employees: 500, Public: false",
+      "category": "json",
+      "expected_format": {"company": "string", "founded": "number", "employees": "number", "public": "boolean"}
+    },
+    {
+      "id": "json_10",
+      "prompt": "Return JSON with coordinates: latitude 40.7128, longitude -74.0060, city 'New York'",
+      "category": "json",
+      "expected_format": {"latitude": "number", "longitude": "number", "city": "string"}
+    }
+  ],
+  "structured_output": [
+    {
+      "id": "structured_1",
+      "prompt": "List the days of the week, one per line, numbered 1-7.",
+      "category": "structured",
+      "expected_type": "numbered_list"
+    },
+    {
+      "id": "structured_2",
+      "prompt": "Create a markdown table with 2 columns (Name, Age) and 3 rows of sample data.",
+      "category": "structured",
+      "expected_type": "markdown_table"
+    },
+    {
+      "id": "structured_3",
+      "prompt": "Write HTML for a simple unordered list with 3 items: Apple, Banana, Cherry.",
+      "category": "structured",
+      "expected_type": "html"
+    },
+    {
+      "id": "structured_4",
+      "prompt": "Format this as YAML: name is Alice, age is 25, city is Boston",
+      "category": "structured",
+      "expected_type": "yaml"
+    },
+    {
+      "id": "structured_5",
+      "prompt": "Create a CSV header and one data row for: ID, Name, Score",
+      "category": "structured",
+      "expected_type": "csv"
+    },
+    {
+      "id": "structured_6",
+      "prompt": "Write a function signature in Python that takes two integers and returns their sum.",
+      "category": "structured",
+      "expected_type": "code_signature"
+    },
+    {
+      "id": "structured_7",
+      "prompt": "Format as XML: <person> with child elements name, age, city",
+      "category": "structured",
+      "expected_type": "xml"
+    },
+    {
+      "id": "structured_8",
+      "prompt": "Create a bullet list of 5 programming languages starting with 'P'.",
+      "category": "structured",
+      "expected_type": "bullet_list"
+    },
+    {
+      "id": "structured_9",
+      "prompt": "Write SQL to select all columns from a table named 'users' where age > 18.",
+      "category": "structured",
+      "expected_type": "sql"
+    },
+    {
+      "id": "structured_10",
+      "prompt": "Create a regex pattern that matches email addresses.",
+      "category": "structured",
+      "expected_type": "regex"
+    }
+  ],
+  "simple_reasoning": [
+    {
+      "id": "reasoning_1",
+      "prompt": "If John is taller than Mary, and Mary is taller than Sue, who is the shortest?",
+      "category": "reasoning",
+      "expected_answer": "Sue"
+    },
+    {
+      "id": "reasoning_2",
+      "prompt": "A train leaves at 2:00 PM and arrives at 5:30 PM. How long was the journey?",
+      "category": "reasoning",
+      "expected_answer": "3 hours 30 minutes"
+    },
+    {
+      "id": "reasoning_3",
+      "prompt": "If all cats are animals, and some animals are pets, are all cats pets?",
+      "category": "reasoning",
+      "expected_answer": "No"
+    },
+    {
+      "id": "reasoning_4",
+      "prompt": "I have 10 apples. I give away 3 and buy 5 more. How many apples do I have?",
+      "category": "reasoning",
+      "expected_answer": "12"
+    },
+    {
+      "id": "reasoning_5",
+      "prompt": "If it takes 5 machines 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets?",
+      "category": "reasoning",
+      "expected_answer": "5 minutes"
+    },
+    {
+      "id": "reasoning_6",
+      "prompt": "Is a square a rectangle?",
+      "category": "reasoning",
+      "expected_answer": "Yes"
+    },
+    {
+      "id": "reasoning_7",
+      "prompt": "If today is Tuesday, what day was it 10 days ago?",
+      "category": "reasoning",
+      "expected_answer": "Saturday"
+    },
+    {
+      "id": "reasoning_8",
+      "prompt": "A book costs $12. With a 25% discount, what's the final price?",
+      "category": "reasoning",
+      "expected_answer": "$9"
+    },
+    {
+      "id": "reasoning_9",
+      "prompt": "If a room is 10 feet by 12 feet, what is its area in square feet?",
+      "category": "reasoning",
+      "expected_answer": "120 square feet"
+    },
+    {
+      "id": "reasoning_10",
+      "prompt": "Which is heavier: a pound of feathers or a pound of gold?",
+      "category": "reasoning",
+      "expected_answer": "They weigh the same"
+    }
+  ],
+  "code_generation": [
+    {
+      "id": "code_1",
+      "prompt": "Write a Python function that returns the sum of two numbers.",
+      "category": "code",
+      "expected_type": "python_function"
+    },
+    {
+      "id": "code_2",
+      "prompt": "Write JavaScript code to reverse a string.",
+      "category": "code",
+      "expected_type": "javascript"
+    },
+    {
+      "id": "code_3",
+      "prompt": "Create a Python list comprehension that squares numbers from 1 to 5.",
+      "category": "code",
+      "expected_type": "python_comprehension"
+    },
+    {
+      "id": "code_4",
+      "prompt": "Write a SQL query to count the number of users in a 'users' table.",
+      "category": "code",
+      "expected_type": "sql"
+    },
+    {
+      "id": "code_5",
+      "prompt": "Write a bash command to list all .txt files in the current directory.",
+      "category": "code",
+      "expected_type": "bash"
+    },
+    {
+      "id": "code_6",
+      "prompt": "Create a Python function to check if a number is even.",
+      "category": "code",
+      "expected_type": "python_function"
+    },
+    {
+      "id": "code_7",
+      "prompt": "Write HTML for a button with the text 'Click Me'.",
+      "category": "code",
+      "expected_type": "html"
+    },
+    {
+      "id": "code_8",
+      "prompt": "Write a Python for loop that prints numbers 1 through 10.",
+      "category": "code",
+      "expected_type": "python_loop"
+    },
+    {
+      "id": "code_9",
+      "prompt": "Create a CSS rule to make all paragraph text blue.",
+      "category": "code",
+      "expected_type": "css"
+    },
+    {
+      "id": "code_10",
+      "prompt": "Write a Python function to find the maximum of three numbers.",
+      "category": "code",
+      "expected_type": "python_function"
+    }
+  ]
+}
