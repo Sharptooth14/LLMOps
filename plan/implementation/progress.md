@@ -1,22 +1,22 @@
-# Phase 2 Progress Tracker
+# LLM Infra Lab Progress Tracker
 
 ## Started: 2026-09-14
 
-## Current Week: Week 5 - Ollama & llama.cpp Local Deployment
+## Current Week: Week 6 - Continuous Batching & Scheduling (Phase 3)
 
 ### Status Overview
 - **Phase 1 (Weeks 1-3):** ✅ Completed
 - **Phase 2 (Weeks 4-5):** ✅ Completed
   - Week 4: ✅ Complete (Labs 4A & 4B done, QUANTIZATION_DECISION.md written)
-  - Week 5: ✅ Complete
-    - Lab 5A: ✅ Ollama conservative config validated
-    - Lab 5B: ✅ llama-server installed and validated
-    - Lab 5C: ✅ 8B Partial GPU offload completed
-    - Lab 5D: ✅ MoE expert offload completed
-    - Lab 5E: ✅ Cold start decomposition completed
+  - Week 5: ✅ Complete (Labs 5A-5E done, LOCAL_ENGINE_COMPARISON.md written)
+- **Phase 3 (Weeks 6-8):** 🔄 In Progress
+  - Week 6: ✅ Complete (Labs 6A & 6B done, CANCELLATION.md written)
+  - Week 7: ⏳ Next (PagedAttention, Prefix Caching, Speculative Decoding)
+  - Week 8: ⏳ Pending (vLLM, Engine Comparison, Structured Output)
 
 ### Detailed Plan Location
-See `/plan/implementation/phase_2_plan.md` for full week-by-week implementation details.
+See `/plan/implementation/phase_3_plan.md` for full week-by-week implementation details.
+
 
 ## Week 4 Progress
 
@@ -176,4 +176,60 @@ See `/plan/implementation/phase_2_plan.md` for full week-by-week implementation 
 - [x] `benchmarks/cold_start.csv`
 - [x] `notes/LOCAL_ENGINE_COMPARISON.md`
 - [x] Model C selected and recorded in VERSIONS.md
+
+---
+
+## Week 6 Progress (Phase 3)
+
+### Current Status: ✅ Completed
+
+### Lab 6A: llama.cpp Concurrency Test ✅
+- **Harness:** `scripts/lab6a_concurrency_test.py`
+- **Model:** `qwen3:1.7b` (`models/qwen3-1.7b-base.gguf`, Q4_K_M, 4 slots, 8192 context, Q8_0 KV cache)
+- **Results File:** `benchmarks/concurrency_curve.csv`
+
+| Concurrency ($C$) | Reqs | Duration (s) | Aggregate TPS (tok/s) | Avg TTFT (ms) | p95 TTFT (ms) | Avg E2E (ms) | Avg Decode TPS | Avg Queue Depth | Peak VRAM (MB) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | 4 | 3.19 | **123.0** | 97.4 | 187.8 | 785.1 | 142.6 | 0.0 | 2,003.0 |
+| **2** | 6 | 2.72 | **215.8** | 83.9 | 94.8 | 901.0 | 119.9 | 0.0 | 2,003.0 |
+| **4** | 8 | 2.93 | **268.0** | 218.9 | 292.9 | 1,449.3 | 79.7 | 0.0 | 2,005.0 |
+| **8** | 16 | 5.67 | **276.6** | **1,231.5** | **1,659.7** | **2,482.3** | 78.4 | **2.6** (max 4) | 2,005.0 |
+
+**Observations:**
+- **Linear Scaling (C=1 to C=2):** Aggregate throughput increased +75.4% (123 to 216 tok/s) with no TTFT penalty, amortizing weight read bandwidth.
+- **Engine Saturation (C=4):** Reached 268 tok/s (+117.9% over baseline) at 100% slot utilization.
+- **Over-Saturation & Queue Latency Spike (C=8):** Throughput plateaued at 276.6 tok/s (+3%); TTFT degraded 5.6x to 1,231 ms (p95: 1,660 ms) as queued requests waited an average of 1.2s for active slots to complete.
+- **VRAM Stability:** Remained pinned at 2,003–2,005 MB, verifying that static slot partitioning guarantees OOM immunity under high burst loads.
+
+---
+
+### Lab 6B: Cancellation Behavior ✅
+- **Harness:** `scripts/lab6b_cancellation_test.py`
+- **Runbook Deliverable:** `notes/CANCELLATION.md`
+
+| Scenario | Interaction Flow | Client Received | Generated | Wasted | Slot Latency | Early Abort? |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Direct Streaming** | Client drops SSE stream | 15 tok | 19 tok | 4 tok | 375 ms | **YES** |
+| **Direct Non-Streaming** | Client drops TCP after 150ms | 0 tok | 300 tok | 300 tok | 2,081 ms | **NO (100% Wasted)** |
+| **Propagating Proxy** | Client drops -> Proxy drops upstream | 15 tok | 19 tok | 4 tok | 347 ms | **YES** |
+| **Buffering Proxy** | Client drops -> Proxy keeps reading | 15 tok | 300 tok | 285 tok | 2,059 ms | **NO (95% Wasted)** |
+
+**Observations:**
+- **Streaming Socket Detection:** `llama-server` catches `EPIPE`/`SIGPIPE` on chunk write and cancels task immediately.
+- **Non-Streaming Blind Spot:** Server does not write until completion and does not poll socket descriptors during inference, causing 100% compute waste (300 tokens generated for a dead client).
+- **Proxy Decoupling:** Reverse proxies buffering responses or ignoring client disconnects isolate the engine from client state, leaking GPU capacity.
+
+---
+
+### Week 6 Deliverables Status
+- [x] `benchmarks/concurrency_curve.csv`
+- [x] `notes/CANCELLATION.md`
+- [x] `notes/phase_3/week6.md`
+- [x] `notes/phase_3/answers/week6_answers.md`
+- [x] `scripts/lab6a_concurrency_test.py`
+- [x] `scripts/lab6b_cancellation_test.py`
+
+---
+
+> **Note:** When executing this plan, please strictly adhere to the guidelines outlined in [/home/shreyash/projects/llm-infra-lab/plan/practice.md](/home/shreyash/projects/llm-infra-lab/plan/practice.md).
 
