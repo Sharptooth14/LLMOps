@@ -79,3 +79,6 @@ Understand what Windows, WSL2, Linux, CUDA, the GPU driver, and containers are e
 | Container Runtime | Podman 5.7.0 |
 | OS | Ubuntu 26.04 LTS (resolute) |
 | WSL Kernel | 6.6.87.2-microsoft-standard-WSL2 |
+
+
+> **Note:** When executing this plan, please strictly adhere to the guidelines outlined in [/home/shreyash/projects/llm-infra-lab/plan/practice.md](/home/shreyash/projects/llm-infra-lab/plan/practice.md).

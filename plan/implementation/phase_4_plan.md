@@ -12,3 +12,6 @@ Not Started
 
 ## Deliverables Checklist
 - [ ] TBD (Refer to main syllabus for specific weekly deliverables)
+
+
+> **Note:** When executing this plan, please strictly adhere to the guidelines outlined in [/home/shreyash/projects/llm-infra-lab/plan/practice.md](/home/shreyash/projects/llm-infra-lab/plan/practice.md).

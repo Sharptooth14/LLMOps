@@ -339,3 +339,6 @@ curl http://localhost:11434/api/tags
 
 > [!WARNING]
 > Your `cuda_runtime=` is blank in `versions.env` — `nvcc` is not installed. Ollama abstracts CUDA for Weeks 1–4. You will need the CUDA toolkit for Phase 2 Week 5 (llama.cpp CUDA build) and Phase 3 (vLLM). Plan the install before then.
+
+
+> **Note:** When executing this plan, please strictly adhere to the guidelines outlined in [/home/shreyash/projects/llm-infra-lab/plan/practice.md](/home/shreyash/projects/llm-infra-lab/plan/practice.md).
