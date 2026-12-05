@@ -2,7 +2,7 @@
 
 ## Started: 2026-09-14
 
-## Current Week: Week 6 - Continuous Batching & Scheduling (Phase 3)
+## Current Week: Week 8 - vLLM, Engine Comparison & Structured Output (Phase 3)
 
 ### Status Overview
 - **Phase 1 (Weeks 1-3):** ✅ Completed
@@ -11,8 +11,8 @@
   - Week 5: ✅ Complete (Labs 5A-5E done, LOCAL_ENGINE_COMPARISON.md written)
 - **Phase 3 (Weeks 6-8):** 🔄 In Progress
   - Week 6: ✅ Complete (Labs 6A & 6B done, CANCELLATION.md written)
-  - Week 7: ⏳ Next (PagedAttention, Prefix Caching, Speculative Decoding)
-  - Week 8: ⏳ Pending (vLLM, Engine Comparison, Structured Output)
+  - Week 7: ✅ Complete (Labs 7A & 7B done, KV_AND_PREFIX_CACHING.md & SECURITY.md written)
+  - Week 8: ⏳ Next (vLLM, Engine Comparison, Structured Output)
 
 ### Detailed Plan Location
 See `/plan/implementation/phase_3_plan.md` for full week-by-week implementation details.
@@ -228,6 +228,58 @@ See `/plan/implementation/phase_3_plan.md` for full week-by-week implementation 
 - [x] `notes/phase_3/answers/week6_answers.md`
 - [x] `scripts/lab6a_concurrency_test.py`
 - [x] `scripts/lab6b_cancellation_test.py`
+
+---
+
+## Week 7 Progress (Phase 3)
+
+### Current Status: ✅ Completed
+
+### Lab 7A: Shared-Prefix Benchmark ✅
+- **Harness:** `scripts/lab7a_prefix_cache_test.py`
+- **Model:** `qwen3:1.7b` (`models/qwen3-1.7b-base.gguf`, Q4_K_M, `-np 1`, `--ctx-size 4096`, Q8_0 KV cache)
+- **Results File:** `benchmarks/prefix_cache.csv`
+
+| Mode | Workload | Subset | Avg Cached | Avg Eval | Avg TTFT (ms) | Avg Prompt Eval (ms) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `cache_disabled` | `unrelated_prompts` | Warm (`1–4`) | 0.0 | 1,415.5 | 386.0 | 225.9 |
+| `cache_disabled` | `shared_prefix` | Warm (`1–4`) | 0.0 | 1,431.5 | 393.3 | 231.1 |
+| `cache_enabled` | `unrelated_prompts` | Warm (`1–4`) | 8.0 (0.6%) | 1,407.5 | 383.3 | 228.0 |
+| `cache_enabled` | `shared_prefix` | **Warm (`1–4`)** | **1,414.0 (98.8%)** | **17.5** | **70.9** | **29.7** |
+
+**Observations:**
+- **Prefix Reuse Impact:** On shared ~1,430-token prompts, warm requests reused `1,414` tokens (`98.8%` hit rate), cutting prompt eval latency by **87.1%** (`231.1 → 29.7 ms`) and TTFT by **82.0%** (`393.3 → 70.9 ms`).
+- **Timing Side Channel:** That `393.3 ms` vs. `70.9 ms` TTFT gap is an exploitable timing side channel if prefix caches are shared across tenants without tenant-scoped keys (documented in `notes/SECURITY.md`).
+
+### Lab 7B: Speculative Decoding ✅
+- **Harness:** `scripts/lab7b_speculative_decoding.py`
+- **Models:** Target `models/qwen3-1.7b-base.gguf` (1.3 GB, standalone ~138 tok/s) + Draft `models/qwen3-0.6b-base.gguf` (499 MB, standalone 222.18 tok/s)
+- **Results File:** `benchmarks/speculative_decoding.csv`
+
+| Config | Method | Task / Batch | Avg TPS (tok/s) | Avg TTFT (ms) | Acceptance Rate | VRAM (MB) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `baseline_c1` | None | `summarisation` / `code` / `extractive` ($C=1$) | **140.30 / 136.50 / 136.25** | 69.2 / 71.3 / 98.9 | — | 1,663 |
+| `draft_n2_c1` | `draft-simple` ($K=2$) | `summarisation` / `code` / `extractive` ($C=1$) | 64.14 / 68.20 / 63.74 | 120.2 / 118.7 / 170.8 | 69.7% / 62.4% / 64.5% | 2,465 |
+| `draft_n4_c1` | `draft-simple` ($K=4$) | `summarisation` / `code` / `extractive` ($C=1$) | 65.86 / 61.84 / 58.28 | 132.5 / 147.6 / 184.4 | 60.0% / 52.5% / 47.5% | 2,465 |
+| `draft_n8_c1` | `draft-simple` ($K=8$) | `summarisation` / `code` / `extractive` ($C=1$) | 52.66 / 50.37 / 47.68 | 166.4 / 159.6 / 198.1 | 34.9% / 32.0% / 28.6% | 2,465 |
+| `ngram_simple_c1` | `ngram-simple` | `summarisation` / `code` / `extractive` ($C=1$) | 129.63 / 130.45 / **139.71** | 73.9 / 77.3 / 109.1 | 2.1% / 4.2% / **62.5%** | 1,663 |
+| `baseline_c4` | None | `code_completion` ($C=4$) | **289.98 agg** (75.72/req) | 153.2 | — | 2,003 |
+| `draft_n4_c4` | `draft-simple` ($K=4$) | `code_completion` ($C=4$) | 147.77 agg (39.76/req) | 325.7 | 51.6% | 3,151 |
+
+**Observations:**
+- **Draft-to-Target Ratio Matters:** `Qwen3-0.6B` (`4.50 ms/tok`) is only 1.6x faster than `Qwen3-1.7B` (`7.25 ms/tok`, ratio $c \approx 0.621$), pushing break-even acceptance above **72.6%** ($K=2$) and **85.3%** ($K=4$). Observed acceptance (`48%–70%`) produced a ~50–65% slowdown plus `+802 MB` VRAM overhead.
+- **Zero-VRAM N-gram Lookup Wins on Extractive Tasks:** `ngram-simple` hit **62.5%** acceptance on `extractive_repetitive`, beating baseline (`139.71` vs `136.25 tok/s`) with `0 MB` extra VRAM.
+- **High-Batch Penalty ($C=4$):** `draft_n4_c4` cut aggregate throughput by **49.0%** (`147.77` vs `289.98 tok/s`), doubled TTFT (`325.7` vs `153.2 ms`), and used `+1,148 MB` extra VRAM.
+
+### Week 7 Deliverables Status
+- [x] `notes/KV_AND_PREFIX_CACHING.md`
+- [x] `benchmarks/prefix_cache.csv`
+- [x] `benchmarks/speculative_decoding.csv`
+- [x] `notes/SECURITY.md`
+- [x] `notes/phase_3/week7.md`
+- [x] `notes/phase_3/answers/week7_answers.md`
+- [x] `scripts/lab7a_prefix_cache_test.py`
+- [x] `scripts/lab7b_speculative_decoding.py`
 
 ---
 
